@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Query } from '@nestjs/common';
 
 @Controller('user')
 export class UserController {
@@ -10,7 +10,8 @@ export class UserController {
 
 
     @Get()
-    getUsers() {
+    //query parameters
+    getUsers(@Query('name') name:string) {
         return [
             { id: 1, name: 'Aniket' },
             { id: 2, name: 'Aniket' }
